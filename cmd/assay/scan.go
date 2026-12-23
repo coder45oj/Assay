@@ -292,14 +292,6 @@ func readScanInputs(path string) ([]string, error) {
 	return inputs, nil
 }
 
-func runScanFrom(path string, parallel int, d commandDeps, scanFn func(context.Context, mechanics.Asset) (*mechanics.Report, error), scanner *scan.Scanner, lists []string, opts scan.Options) error {
-	inputs, err := readScanInputs(path)
-	if err != nil {
-		return err
-	}
-	return runScanInputs(inputs, parallel, d, scanFn, scanner, lists, opts)
-}
-
 func runScanInputs(inputs []string, parallel int, d commandDeps, scanFn func(context.Context, mechanics.Asset) (*mechanics.Report, error), scanner *scan.Scanner, lists []string, opts scan.Options) error {
 	if scanner == nil {
 		scanner = d.scanner(lists, opts)

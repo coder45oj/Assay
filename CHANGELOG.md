@@ -167,6 +167,12 @@ matching section — see [CONTRIBUTING.md](CONTRIBUTING.md#changelog).
 
 ## CLI and HTTP API
 
+- **2026-12-22 — multi-asset `scan`, and the default network in `/api/v1/meta`.**
+  `assay scan` accepts several positional assets and `-f FILE` (an alias for
+  `-from`); like `-from`, a batch prints one NDJSON line per asset in input
+  order, honours `-parallel`, and cannot be combined with `-holder` or
+  `-format text`. `GET /api/v1/meta` gains `network` (`pubnet` or `testnet`),
+  the network the server's scans read from by default (#797, #792).
 - **2026-12-22 — JSON error body for a handler panic.** A recovered panic now
   answers `500` with the documented error shape, the new code `internal_error`
   and a `request_id` matching `X-Request-Id`, instead of a closed connection
